@@ -4,8 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "pendo build create --manifest=.pendo-build/manifest.json --output=src/pendo-build.js",
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "pendo build create --manifest=.pendo-build/manifest.json --output=src/pendo-build.js && tsc -b && vite build && npm run pendo:register",
+    "pendo:register": "pendo build register --manifest=.pendo-build/manifest.json --apiKey=eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJkYXRhY2VudGVyIjoidXMiLCJrZXkiOiIyODQ3NWE0ZjdkMTQ4NzI3ODdlY2NjZTQ4MTVlNzFiYTExNDczZjQzZmE3MDNlMGZhNDJhM2VjZjhiNTMwZDI1Mzk0NjZkNzczZDc0MmUyYjc0YTg2YWE0NWU3MmYwZWM2YjNiNjBiNTY0ZDFhNWVkYTlhZWExNGFlNjg0ZjlmNDdlMjFlZDYyNjk5ZTA1ODg5ZjhmMTNhNTZiNzg5MzJjZDRiZjcxZWU0NTQ0NzVjOTcwMTk1NTJlMGViYjQ1OTYuMjA0OTNkZGQ3ZmUzYjM3NGVkMGQ5ZGM0YmExYzZlZDAuNDhlYjcwYzJkZjg5ZWUwZTIzZDlhOWY1M2Q3MTY4MTYxMzRiZTMzMTk4MjM0YTdiZTU3MDM3N2U1M2Q3MDRiNyJ9.dEfJd0i0wE3NNYkwASDEj8dasK7K3V2zoLjdJUCN2m6CXHkaZ9ee6C2PG7FHGXYf_uoxpdKfhCpiKgVpkF4T1eSv-Nw81cdZ0r4b8MMHgcZPDiyIjAA_q2K5EdMpHmfj3xPlSNV4Th1ANCnvA1Y38GKRUlS5fRMMMMgn-fOg1jg --env=io --endpoint=https://data.pendo-dev.pendo-dev.com",
     "preview": "vite preview",
     "test": "playwright test",
     "test:headed": "playwright test --headed"
@@ -15,6 +17,7 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@pendo/web-sdk": "https://registry.npmjs.org/@pendo/web-sdk/-/web-sdk-2.354.1.tgz",
     "@playwright/test": "^1.49.1",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
